@@ -1,6 +1,30 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
 @theme {
   /* Brand Colors */
   --color-tosca: #00BFA6;
@@ -19,7 +43,7 @@
 
   /* Typography */
   --font-heading: "Manrope", system-ui, -apple-system, sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -30,11 +54,11 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
     overflow-x: clip;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -59,15 +83,37 @@
 
 /* Fluid Typography Helpers */
 .text-hero {
-  font-size: clamp(2.35rem, 4.3vw, 4.4rem);
-  line-height: 1.05;
+  font-size: clamp(1.95rem, 1.15rem + 4.1vw, 4.4rem);
+  line-height: 1.1;
   letter-spacing: -0.032em;
 }
 
 .text-section {
-  font-size: clamp(1.95rem, 3.1vw, 2.85rem);
-  line-height: 1.1;
+  font-size: clamp(1.65rem, 1.38rem + 1.35vw, 2.85rem);
+  line-height: 1.15;
   letter-spacing: -0.026em;
+}
+
+.text-page-title {
+  font-size: clamp(1.85rem, 1.42rem + 2.15vw, 3.25rem);
+  line-height: 1.12;
+}
+
+@media (width < 40rem), (prefers-reduced-motion: reduce) {
+  .zdn-marquee-wrapper .zdn-marquee-track {
+    width: auto;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+    row-gap: 0.65rem;
+    padding-right: 0;
+    animation: none;
+    will-change: auto;
+  }
+
+  .zdn-marquee-fade,
+  .zdn-marquee-track > [aria-hidden="true"] {
+    display: none;
+  }
 }
 
 /* Subtle Architectural Underline Micro-Interaction */
@@ -293,6 +339,22 @@
     transform: none !important;
     transition: none !important;
   }
+}
+
+.zdn-floating-support {
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.zdn-service-assistant {
+  inset: auto max(0.75rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) auto;
+  width: min(26rem, calc(100% - 1.5rem));
+  max-height: min(42rem, calc(100dvh - 1.5rem));
+  margin: 0;
+}
+
+html:has(.zdn-service-assistant[open]) {
+  overflow: hidden;
 }
 
 /* Hide scrollbars cleanly */

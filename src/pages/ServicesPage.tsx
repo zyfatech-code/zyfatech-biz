@@ -43,7 +43,7 @@ export function ServicesPage() {
         ]}
       />
 
-      <section className="bg-white py-20 sm:py-24 dark:bg-[#071521]">
+      <section className="bg-white py-11 sm:py-24 dark:bg-[#071521]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
           <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#E2E8F0] dark:border-slate-800 dark:bg-slate-800">
             <div className="grid grid-cols-1 gap-px md:grid-cols-2 lg:grid-cols-12">

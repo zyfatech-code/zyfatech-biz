@@ -61,7 +61,7 @@ export function ServiceDetailPage() {
         </div>
       </PageHeader>
 
-      <section className="bg-white py-16 sm:py-24 dark:bg-[#071521]">
+      <section className="bg-white py-11 sm:py-24 dark:bg-[#071521]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             {/* Main Content */}

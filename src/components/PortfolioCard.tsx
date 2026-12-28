@@ -26,7 +26,7 @@ export function PortfolioCard({ item, featured = false }: PortfolioCardProps) {
       {/* Editorial Unboxed Metadata & Typography */}
       <div className="flex flex-1 flex-col pt-5">
         <div className="flex items-center justify-between gap-4 text-xs">
-          <div className="flex items-center gap-2 text-[#64748B] dark:text-slate-400">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[#64748B] dark:text-slate-400">
             <span className="font-mono text-[11px] tabular-nums text-[#64748B] dark:text-slate-500">
               {item.number}
             </span>

@@ -46,26 +46,32 @@ export function ContactPage() {
     <Layout hasDarkHero>
       <PageHeader
         eyebrow="Hubungi Kami"
-        title="Mari Diskusikan Kebutuhan IT Anda."
-        description="Ceritakan kebutuhan atau kendala teknologi yang sedang Anda hadapi. Kami siap membantu menemukan solusi yang sesuai."
+        title="Ada yang bisa kami bantu?"
+        description="Ceritakan kendala atau rencana Anda. Kita bisa mulai dari pertanyaan sederhana dan mencari langkah berikutnya bersama."
         breadcrumbs={[
           { label: 'Beranda', to: '/' },
           { label: 'Kontak' },
         ]}
       />
 
-      <section className="bg-[#F5F9FA] py-16 sm:py-24 dark:bg-[#071521]">
+      <section className="bg-[#F5F9FA] py-10 sm:py-24 dark:bg-[#071521]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            {/* Left Info Panel */}
-            <div className="lg:col-span-5 space-y-6">
+          <div className="grid grid-cols-1 gap-9 lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-7">
+              <ContactForm
+                key={`${initialService}-${kebutuhanParam}`}
+                initialService={initialService}
+                initialDescription={initialDescription}
+              />
+            </div>
+
+            <div className="min-w-0 space-y-5 lg:col-span-5">
               <div>
                 <h2 className="font-heading text-2xl font-bold text-[#0F172A] dark:text-white">
-                  Kanal Informasi &amp; Lokasi
+                  Kontak dan lokasi
                 </h2>
                 <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#475569] dark:text-slate-300">
-                  Isi formulir konsultasi untuk menyiapkan pesan WhatsApp terstruktur, atau gunakan
-                  tautan lokasi resmi {companyConfig.brandName} di bawah ini.
+                  Temukan lokasi {companyConfig.brandName} di Google Maps.
                 </p>
               </div>
 
@@ -191,14 +197,6 @@ export function ContactPage() {
               </div>
             </div>
 
-            {/* Right Form */}
-            <div className="lg:col-span-7">
-              <ContactForm
-                key={`${initialService}-${kebutuhanParam}`}
-                initialService={initialService}
-                initialDescription={initialDescription}
-              />
-            </div>
           </div>
         </div>
       </section>

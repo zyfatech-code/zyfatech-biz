@@ -14,7 +14,7 @@ Situs web profil perusahaan dan portofolio statis untuk **Zyfatech Digital Nusan
 - **React Router DOM** untuk navigasi multi-halaman
 - **Lucide Icons** untuk ikon antarmuka
 - **Zod** untuk validasi formulir kontak WhatsApp
-- Tanpa backend, tanpa database, tanpa Firebase, tanpa API berbayar
+- **Cloudflare Pages Functions** dan **Workers AI** untuk pencarian topik pada asisten layanan. Situs berjalan tanpa basis data.
 
 ---
 
@@ -89,7 +89,7 @@ Setiap proyek di `src/data/portfolio.ts` diberi label `Konsep Solusi` atau `Demo
 
 ## Deployment ke Cloudflare Pages
 
-Situs ini dapat dihosting sebagai situs statis. Pilih **Direct Upload** untuk unggah manual atau **Git integration** untuk deploy otomatis. Jika memulai dengan Direct Upload, integrasi Git memerlukan proyek Pages baru.
+Gunakan **Git integration** untuk deploy otomatis dari GitHub atau GitLab, termasuk Pages Function untuk asisten layanan. **Direct Upload** dari dashboard mendukung situs statis, tombol WhatsApp, dan pertanyaan umum yang dijawab di browser. Jika memulai dengan Direct Upload, integrasi Git memerlukan proyek Pages baru.
 
 ### Direct Upload dari PowerShell
 
@@ -123,9 +123,21 @@ Situs ini dapat dihosting sebagai situs statis. Pilih **Direct Upload** untuk un
 
 [Panduan integrasi Git](https://developers.cloudflare.com/pages/get-started/git-integration/) · [Pengaturan lingkungan build](https://developers.cloudflare.com/pages/configuration/build-image/#skip-dependency-install)
 
-Setelah deploy, buka dan muat ulang `/layanan`, `/portofolio`, dan `/kontak` langsung dari bilah alamat. Cloudflare Pages melayani aset yang cocok dan memakai `index.html` untuk rute aplikasi ketika hasil build tidak berisi `404.html` di tingkat teratas. Periksa juga gambar dan `/sitemap.xml`. Formulir kontak memakai mode salin pesan sampai nomor WhatsApp bisnis diisi di `src/config/company.ts`.
+Setelah deploy, buka dan muat ulang `/layanan`, `/portofolio`, dan `/kontak` langsung dari bilah alamat. Cloudflare Pages melayani aset yang cocok dan memakai `index.html` untuk rute aplikasi ketika hasil build tidak berisi `404.html` di tingkat teratas. Periksa juga gambar, `/sitemap.xml`, dan tujuan tombol WhatsApp berdasarkan nomor bisnis di `src/config/company.ts`.
 
 [Perilaku routing Cloudflare Pages](https://developers.cloudflare.com/pages/configuration/serving-pages/#single-page-application-spa-rendering)
+
+### Mengaktifkan AI untuk asisten layanan
+
+1. Push perubahan ke branch produksi di GitHub atau GitLab. Pastikan folder `functions/` berada di root repo dan Cloudflare Pages membangun ke `dist`.
+2. Buka **Workers & Pages → proyek Pages → Settings**. Pilih lingkungan **Production**, lalu **Bindings → Add → Workers AI**. Isi nama variabel dengan `AI` dan simpan. Tambahkan binding yang sama di **Preview** jika lingkungan itu juga perlu menguji AI.
+3. Deploy ulang. Di situs, buka **Tanya asisten** dan ketik `Bisa bantu koneksi Wi-Fi antar ruangan kantor?` untuk mencoba pencarian otomatis. Tombol contoh pertanyaan dapat diuji tanpa binding.
+
+Asisten memakai `@cf/ibm-granite/granite-4.0-h-micro` untuk memilih topik. Jawaban ditampilkan dari data layanan dan FAQ yang sama dengan situs. Paket Workers Free menyediakan kuota Workers AI 10.000 neuron per hari per akun. Penggunaan di atas kuota gratis dapat ditagihkan pada paket Workers Paid. Pertanyaan umum diproses di browser, dan jawaban AI hanya membutuhkan ID topik. Saat binding belum tersedia atau kuota AI habis, pilihan FAQ dan kontak tetap bisa dipakai.
+
+Hanya `/api/asisten` yang menjalankan Pages Function. Halaman, font, gambar, dan aset lain tetap dilayani sebagai file statis melalui aturan `public/_routes.json`.
+
+[Binding Workers AI](https://developers.cloudflare.com/pages/functions/bindings/#workers-ai) · [Model IBM Granite](https://developers.cloudflare.com/workers-ai/models/granite-4.0-h-micro/) · [Kuota Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/)
 
 ---
 
@@ -141,6 +153,6 @@ Setelah deploy, buka dan muat ulang `/layanan`, `/portofolio`, dan `/kontak` lan
 
 ## Environment Variables
 
-Aplikasi statis ini berjalan tanpa environment variable. `SKIP_DEPENDENCY_INSTALL` hanya dipakai oleh proses build Cloudflare Pages pada opsi deploy otomatis di atas.
+Situs dan FAQ lokal berjalan tanpa environment variable. `SKIP_DEPENDENCY_INSTALL` hanya dipakai untuk build otomatis. Pertanyaan bebas pada asisten memakai binding runtime Workers AI bernama `AI`.
 
 File `.env.example` hanya berasal dari template awal lingkungan pengembangan dan tidak digunakan oleh kode aplikasi.

@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { ArrowRight, ChevronRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { primaryNavItems } from '../data/navigation';
 import { useTheme } from '../lib/theme';
 import { ZdnLogo } from './ZdnLogo';
@@ -14,6 +14,7 @@ export function Navbar({ hasDarkHero = false }: NavbarProps) {
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,19 +30,25 @@ export function Navbar({ hasDarkHero = false }: NavbarProps) {
   }, [location.pathname]);
 
   useEffect(() => {
-    if (!mobileOpen) {
-      document.body.style.overflow = '';
-      return;
-    }
+    if (!mobileOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    const desktop = window.matchMedia('(min-width: 64rem)');
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMobileOpen(false);
+    };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileOpen(false);
+        menuButtonRef.current?.focus();
       }
     };
+    desktop.addEventListener('change', closeOnDesktop);
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousOverflow;
+      desktop.removeEventListener('change', closeOnDesktop);
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [mobileOpen]);
@@ -55,14 +62,20 @@ export function Navbar({ hasDarkHero = false }: NavbarProps) {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${headerClasses}`}
+      onBlur={(event) => {
+        if (mobileOpen && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          setMobileOpen(false);
+        }
+      }}
     >
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
-        <div className="flex h-[72px] items-center justify-between gap-8">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between gap-3 lg:h-[72px] lg:gap-8">
           {/* Left: ZDN Monogram & Wordmark */}
           <Link
             to="/"
             className="inline-flex items-center whitespace-nowrap shrink-0 rounded-md"
             aria-label="Beranda Zyfatech Digital Nusantara"
+            onClick={() => setMobileOpen(false)}
           >
             <ZdnLogo variant={overDarkTop ? 'light' : 'auto'} />
           </Link>
@@ -70,7 +83,7 @@ export function Navbar({ hasDarkHero = false }: NavbarProps) {
           {/* Center: Clean Typography Navigation */}
           <nav
             aria-label="Navigasi utama"
-            className="hidden md:flex items-center gap-7 lg:gap-8"
+            className="hidden lg:flex items-center gap-7 xl:gap-8"
           >
             {primaryNavItems.map((item) => (
               <NavLink
@@ -105,7 +118,7 @@ export function Navbar({ hasDarkHero = false }: NavbarProps) {
           </nav>
 
           {/* Right: Theme Toggle & CTA */}
-          <div className="hidden md:flex items-center gap-3 shrink-0">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={toggleTheme}
@@ -132,12 +145,12 @@ export function Navbar({ hasDarkHero = false }: NavbarProps) {
           </div>
 
           {/* Mobile Controls */}
-          <div className="flex md:hidden items-center gap-2 shrink-0">
+          <div className="flex lg:hidden items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
-              className={`inline-flex h-11 w-11 items-center justify-center rounded-lg border transition-colors ${
+              className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-colors ${
                 overDarkTop
                   ? 'border-white/20 text-white hover:bg-white/10'
                   : 'border-[#E2E8F0] text-[#0F172A] hover:bg-[#F5F9FA] dark:border-slate-700 dark:text-white dark:hover:bg-slate-800'
@@ -150,12 +163,13 @@ export function Navbar({ hasDarkHero = false }: NavbarProps) {
               )}
             </button>
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
               aria-label={mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-              className={`inline-flex h-11 w-11 items-center justify-center rounded-lg border transition-colors ${
+              className={`inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border px-2.5 text-sm font-bold transition-colors ${
                 overDarkTop
                   ? 'border-white/20 text-white hover:bg-white/10'
                   : 'border-[#E2E8F0] text-[#0F172A] hover:bg-[#F5F9FA] dark:border-slate-700 dark:text-white dark:hover:bg-slate-800'
@@ -166,6 +180,7 @@ export function Navbar({ hasDarkHero = false }: NavbarProps) {
               ) : (
                 <Menu className="h-5 w-5" strokeWidth={1.8} />
               )}
+              <span>{mobileOpen ? 'Tutup' : 'Menu'}</span>
             </button>
           </div>
         </div>
@@ -174,37 +189,50 @@ export function Navbar({ hasDarkHero = false }: NavbarProps) {
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <div
-          id="mobile-menu"
-          className="md:hidden border-t border-[#E2E8F0] bg-white px-5 pb-6 pt-4 shadow-xl dark:border-slate-800 dark:bg-[#071521]"
-        >
-          <nav aria-label="Navigasi seluler" className="flex flex-col gap-1">
-            {primaryNavItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                className={({ isActive }) =>
-                  `rounded-lg px-3.5 py-3.5 text-base font-medium transition-colors ${
-                    isActive
-                      ? 'bg-[#CCFBF1]/60 text-[#006B62] dark:bg-[#006B62]/25 dark:text-[#5EEAD4]'
-                      : 'text-[#334155] hover:bg-[#F5F9FA] hover:text-[#0F172A] dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
-          <div className="mt-4 border-t border-[#E2E8F0] pt-4 dark:border-slate-800">
-            <Link
-              to="/kontak"
-              className="flex h-12 w-full items-center justify-center rounded-lg bg-[#00BFA6] px-5 text-sm font-semibold text-[#071521] transition-colors hover:bg-[#5EEAD4]"
-            >
-              Konsultasi Gratis
-            </Link>
-          </div>
-        </div>
+          aria-hidden="true"
+          onClick={() => {
+            setMobileOpen(false);
+            menuButtonRef.current?.focus();
+          }}
+          className="fixed inset-x-0 top-16 h-dvh bg-[#071521]/50 lg:hidden"
+        />
       )}
+      <div
+        id="mobile-menu"
+        hidden={!mobileOpen}
+        className="absolute inset-x-3 top-full mt-1 max-h-[calc(100dvh-4.75rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[#E2E8F0] bg-white p-3 shadow-xl dark:border-slate-700 dark:bg-[#0B192C] sm:inset-x-6 lg:hidden"
+      >
+        <nav aria-label="Navigasi seluler" className="flex flex-col gap-1">
+          {primaryNavItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              onClick={() => setMobileOpen(false)}
+              className={({ isActive }) =>
+                `flex min-h-12 items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-base font-semibold transition-colors ${
+                  isActive
+                    ? 'bg-[#CCFBF1]/60 text-[#006B62] dark:bg-[#006B62]/25 dark:text-[#5EEAD4]'
+                    : 'text-[#334155] hover:bg-[#F5F9FA] hover:text-[#0F172A] dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white'
+                }`
+              }
+            >
+              {item.label}
+              <ChevronRight aria-hidden="true" className="size-4 shrink-0 opacity-65" />
+            </NavLink>
+          ))}
+        </nav>
+        <div className="mt-3 border-t border-[#E2E8F0] pt-3 dark:border-slate-800">
+          <Link
+            to="/kontak"
+            onClick={() => setMobileOpen(false)}
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#00BFA6] px-4 text-base font-bold text-[#071521] transition-colors hover:bg-[#5EEAD4]"
+          >
+            Konsultasi Gratis
+            <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+          </Link>
+        </div>
+      </div>
     </header>
   );
 }

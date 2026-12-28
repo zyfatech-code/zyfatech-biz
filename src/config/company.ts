@@ -31,7 +31,7 @@ export const companyConfig: CompanyConfig = {
   description:
     'Penyedia layanan teknologi informasi yang berfokus pada pengelolaan infrastruktur IT, pengembangan aplikasi, pemeliharaan sistem, serta otomatisasi proses bisnis.',
   phone: '',
-  whatsapp: '',
+  whatsapp: '625175131454',
   email: '',
   address: '',
   googleMapsUrl: 'https://share.google/qTjNfsABtOc7sXmMf',

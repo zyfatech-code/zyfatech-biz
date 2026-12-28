@@ -60,7 +60,7 @@ export function PortfolioDetailPage() {
         </div>
       </PageHeader>
 
-      <section className="bg-white py-16 sm:py-24 dark:bg-[#071521]">
+      <section className="bg-white py-11 sm:py-24 dark:bg-[#071521]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
           {/* Transparent Draft Disclaimer */}
           <div className="mb-12 flex items-start gap-3.5 rounded-xl border border-[#00BFA6]/35 bg-[#F5F9FA] p-5 text-sm text-[#334155] dark:border-[#00BFA6]/30 dark:bg-[#0B192C] dark:text-slate-300">

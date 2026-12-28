@@ -17,7 +17,7 @@ export function ServiceCard({
   return (
     <Link
       to={`/layanan/${service.slug}`}
-      className={`group relative flex flex-col justify-between bg-white p-7 sm:p-8 lg:p-9 transition-colors duration-200 hover:bg-[#F5F9FA]/85 focus-visible:z-10 dark:bg-[#071521] dark:hover:bg-[#0B192C] ${className}`}
+      className={`group relative flex min-w-0 flex-col justify-between bg-white p-5 sm:p-8 lg:p-9 transition-colors duration-200 hover:bg-[#F5F9FA]/85 focus-visible:z-10 dark:bg-[#071521] dark:hover:bg-[#0B192C] ${className}`}
     >
       {/* Signature Tosca Top Hairline Accent on Hover / Focus */}
       <span
@@ -37,7 +37,7 @@ export function ServiceCard({
             </span>
           </div>
 
-          <h3 className="mt-6 font-heading text-xl sm:text-[1.35rem] font-bold tracking-[-0.02em] text-[#0F172A] transition-colors duration-150 group-hover:text-[#006B62] dark:text-white dark:group-hover:text-[#5EEAD4]">
+          <h3 className="mt-4 font-heading text-xl sm:mt-6 sm:text-[1.35rem] font-bold tracking-[-0.02em] text-[#0F172A] transition-colors duration-150 group-hover:text-[#006B62] dark:text-white dark:group-hover:text-[#5EEAD4]">
             {service.title}
           </h3>
           <p className="mt-2.5 text-[15px] leading-relaxed text-[#475569] dark:text-slate-300">
@@ -47,7 +47,7 @@ export function ServiceCard({
           <ul
             className={`mt-6 grid grid-cols-1 ${
               featured ? 'sm:grid-cols-2' : 'sm:grid-cols-2 xl:grid-cols-1'
-            } gap-x-5 gap-y-2 border-t border-[#E2E8F0] pt-5 text-[13px] text-[#334155] dark:border-slate-800/90 dark:text-slate-300`}
+            } gap-x-5 gap-y-2 border-t border-[#E2E8F0] pt-4 text-sm leading-relaxed text-[#334155] dark:border-slate-800/90 dark:text-slate-300`}
           >
             {service.capabilities.slice(0, featured ? 6 : 4).map((cap) => (
               <li key={cap} className="flex items-start gap-2">

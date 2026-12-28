@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 
 export function FinalCta() {
   return (
-    <section className="relative overflow-hidden bg-[#071521] py-24 sm:py-28 border-t border-slate-800/80">
+    <section className="relative overflow-hidden bg-[#071521] py-14 sm:py-20 lg:py-28 border-t border-slate-800/80">
       {/* Fine Architectural Grid */}
       <div
         aria-hidden="true"
@@ -62,17 +62,17 @@ export function FinalCta() {
         <p className="mt-5 text-base sm:text-lg text-slate-300 max-w-xl mx-auto leading-relaxed">
           Mulai dari konsultasi sederhana hingga implementasi infrastruktur dan aplikasi.
         </p>
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <div className="mt-6 flex flex-col sm:mt-10 sm:flex-row items-center justify-center gap-2.5 sm:gap-3.5">
           <Link
             to="/kontak"
-            className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#00BFA6] px-7 text-sm font-semibold text-[#071521] whitespace-nowrap transition-all duration-150 hover:bg-[#5EEAD4] active:scale-[0.98]"
+            className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#00BFA6] px-7 text-base font-semibold text-[#071521] whitespace-nowrap transition-all duration-150 hover:bg-[#5EEAD4] active:scale-[0.98]"
           >
             <span>Hubungi Kami</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             to="/kontak?kebutuhan=penawaran"
-            className="inline-flex h-12 w-full sm:w-auto items-center justify-center rounded-lg border border-white/25 bg-white/[0.04] px-7 text-sm font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:border-[#5EEAD4]/60 hover:bg-white/10"
+            className="inline-flex h-12 w-full sm:w-auto items-center justify-center rounded-xl border border-white/25 bg-white/[0.04] px-7 text-base font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:border-[#5EEAD4]/60 hover:bg-white/10"
           >
             Minta Penawaran
           </Link>

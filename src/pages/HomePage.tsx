@@ -77,7 +77,7 @@ export function HomePage() {
   return (
     <Layout hasDarkHero>
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-[#071521] pt-28 pb-0 sm:pt-32 lg:min-h-[86vh] flex flex-col justify-between">
+      <section className="relative overflow-hidden bg-[#071521] pt-24 pb-0 sm:pt-32 lg:min-h-[86vh] flex flex-col justify-between">
         {/* Masked Architectural Grid */}
         <div
           aria-hidden="true"
@@ -94,33 +94,33 @@ export function HomePage() {
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-[1280px] w-full flex-1 flex items-center px-5 sm:px-6 lg:px-8 pb-16 sm:pb-20 lg:pb-24">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10 w-full">
+        <div className="relative z-10 mx-auto max-w-[1280px] w-full flex-1 flex items-center px-5 sm:px-6 lg:px-8 pb-8 sm:pb-20 lg:pb-24">
+          <div className="grid w-full grid-cols-1 items-center gap-6 sm:gap-10 lg:grid-cols-12">
             {/* Left Copy */}
             <div className="lg:col-span-6 text-left">
-              <p className="font-mono text-xs font-medium tracking-[0.18em] uppercase text-[#5EEAD4]">
+              <p className="text-sm font-semibold tracking-wide text-[#5EEAD4]">
                 Zyfatech Digital Nusantara
               </p>
-              <h1 className="text-hero mt-5 font-heading font-extrabold text-white">
-                Solusi Teknologi untuk Bisnis yang{' '}
-                <span className="text-[#00BFA6]">Terus Berkembang.</span>
+              <h1 className="text-hero mt-3 font-heading font-extrabold text-white sm:mt-5">
+                Teknologi yang membantu{' '}
+                <span className="text-[#5EEAD4]">bisnis Anda berkembang.</span>
               </h1>
-              <p className="mt-6 text-base sm:text-lg leading-[1.68] text-slate-300 max-w-[520px]">
-                Kami membantu bisnis dan instansi mengelola infrastruktur IT, menjaga sistem tetap
-                berjalan, serta mengembangkan aplikasi yang sesuai dengan kebutuhan operasional.
+              <p className="mt-4 text-base sm:mt-6 sm:text-lg leading-[1.65] text-slate-200 max-w-[520px]">
+                Dari jaringan yang stabil hingga aplikasi yang memudahkan pekerjaan, kami membantu
+                bisnis dan instansi menemukan solusi IT yang sesuai dengan kebutuhan sehari-hari.
               </p>
 
-              <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+              <div className="mt-6 flex flex-col sm:mt-10 sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3.5">
                 <Link
                   to="/kontak"
-                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#00BFA6] px-7 text-sm font-semibold text-[#071521] whitespace-nowrap transition-all duration-150 hover:bg-[#5EEAD4] active:scale-[0.98]"
+                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#00BFA6] px-5 text-base font-bold text-[#071521] transition-colors hover:bg-[#5EEAD4] sm:px-7"
                 >
                   <span>Konsultasi Gratis</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   to="/portofolio"
-                  className="inline-flex h-12 items-center justify-center rounded-lg border border-white/20 bg-white/[0.03] px-7 text-sm font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:border-[#5EEAD4]/60 hover:bg-white/10"
+                  className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/20 bg-white/[0.03] px-5 text-base font-semibold text-white transition-colors hover:border-[#5EEAD4]/60 hover:bg-white/10 sm:px-7"
                 >
                   Lihat Portofolio
                 </Link>
@@ -128,7 +128,7 @@ export function HomePage() {
             </div>
 
             {/* Right Interactive 3D Isometric Infrastructure Illustration */}
-            <div className="lg:col-span-6">
+            <div className="mx-auto w-full max-w-[420px] lg:col-span-6 lg:max-w-none">
               <HeroInfrastructureVisual />
             </div>
           </div>
@@ -137,14 +137,14 @@ export function HomePage() {
         {/* Quiet Architectural Capability Strip at Base of Hero */}
         <div className="relative z-10 border-t border-white/[0.08] bg-[#0B192C]/45 backdrop-blur-[2px]">
           <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8 py-4">
-            <div className="flex flex-wrap items-center justify-center lg:justify-between gap-x-8 gap-y-2 text-xs font-mono tracking-[0.06em] text-slate-300/90">
-              <span>01. Infrastruktur IT</span>
+            <div className="grid grid-cols-2 items-center gap-x-3 gap-y-2 text-sm font-medium text-slate-300 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-6 lg:justify-between">
+              <span>Infrastruktur IT</span>
               <span className="hidden sm:inline text-slate-600" aria-hidden="true">/</span>
-              <span>02. Jaringan &amp; Cloud</span>
+              <span>Jaringan &amp; Cloud</span>
               <span className="hidden sm:inline text-slate-600" aria-hidden="true">/</span>
-              <span>03. Pengembangan Aplikasi</span>
+              <span>Pengembangan Aplikasi</span>
               <span className="hidden sm:inline text-slate-600" aria-hidden="true">/</span>
-              <span>04. Otomatisasi Bisnis</span>
+              <span>Otomatisasi Bisnis</span>
             </div>
           </div>
         </div>
@@ -154,7 +154,7 @@ export function HomePage() {
       <TechStrip />
 
       {/* 3. SERVICES SECTION — Architectural Hairline Bento Grid */}
-      <section className="bg-white py-24 sm:py-28 dark:bg-[#071521]">
+      <section className="bg-white py-14 sm:py-20 lg:py-28 dark:bg-[#071521]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <ScrollReveal className="max-w-2xl">
@@ -174,7 +174,7 @@ export function HomePage() {
             </ScrollReveal>
           </div>
 
-          <ScrollReveal className="mt-14">
+          <ScrollReveal className="mt-8 sm:mt-14">
             <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#E2E8F0] dark:border-slate-800 dark:bg-slate-800">
               <div className="grid grid-cols-1 gap-px md:grid-cols-2 lg:grid-cols-12">
                 {servicesData.map((service) => {
@@ -196,12 +196,12 @@ export function HomePage() {
       </section>
 
       {/* 4. ABOUT COMPANY SECTION — Open Editorial Split */}
-      <section className="border-y border-[#E2E8F0] bg-[#F5F9FA] py-24 sm:py-28 dark:border-slate-800 dark:bg-[#091826]">
+      <section className="border-y border-[#E2E8F0] bg-[#F5F9FA] py-14 sm:py-20 lg:py-28 dark:border-slate-800 dark:bg-[#091826]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-16">
             {/* Left Image Frame */}
             <ScrollReveal className="lg:col-span-6 flex flex-col">
-              <div className="relative flex-1 min-h-[340px] overflow-hidden rounded-2xl bg-[#0B192C]">
+              <div className="relative flex-1 min-h-[240px] sm:min-h-[340px] overflow-hidden rounded-2xl bg-[#0B192C]">
                 <img
                   src="/src/assets/images/about_infrastructure_1798433847835.jpg"
                   alt="Koridor ruang server modern dan tertata rapi sebagai gambaran infrastruktur IT"
@@ -278,7 +278,7 @@ export function HomePage() {
       </section>
 
       {/* 5. PORTFOLIO SECTION — Editorial 2-Column Gallery */}
-      <section className="bg-white py-24 sm:py-28 dark:bg-[#071521]">
+      <section className="bg-white py-14 sm:py-20 lg:py-28 dark:bg-[#071521]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <ScrollReveal className="max-w-2xl">
@@ -306,20 +306,19 @@ export function HomePage() {
           {/* Interactive Category Filters */}
           <div className="mt-10 border-b border-[#E2E8F0] pb-5 dark:border-slate-800">
             <div
-              role="tablist"
+              role="group"
               aria-label="Filter kategori portofolio"
-              className="flex items-center gap-1.5 overflow-x-auto no-scrollbar"
+              className="flex flex-wrap items-center gap-2"
             >
               {portfolioCategories.map((category) => {
                 const active = selectedCategory === category;
                 return (
                   <button
                     key={category}
-                    role="tab"
                     type="button"
-                    aria-selected={active}
+                    aria-pressed={active}
                     onClick={() => setSelectedCategory(category)}
-                    className={`h-9 rounded-lg px-4 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                    className={`min-h-11 rounded-xl px-3.5 text-sm font-semibold transition-colors ${
                       active
                         ? 'bg-[#0B192C] text-white dark:bg-[#00BFA6] dark:text-[#071521]'
                         : 'text-[#475569] hover:bg-[#F5F9FA] hover:text-[#0F172A] dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white'
@@ -333,7 +332,7 @@ export function HomePage() {
           </div>
 
           {/* Spacious Editorial 2-Column Magazine Grid */}
-          <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2">
+          <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-9 sm:gap-y-14 md:grid-cols-2">
             {filteredPortfolio.map((item) => (
               <PortfolioCard key={item.slug} item={item} />
             ))}
@@ -342,7 +341,7 @@ export function HomePage() {
       </section>
 
       {/* 6. WHY CHOOSE US — Asymmetric Editorial Index */}
-      <section className="border-y border-[#E2E8F0] bg-[#F5F9FA] py-24 sm:py-28 dark:border-slate-800 dark:bg-[#091826]">
+      <section className="border-y border-[#E2E8F0] bg-[#F5F9FA] py-14 sm:py-20 lg:py-28 dark:border-slate-800 dark:bg-[#091826]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <ScrollReveal className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
@@ -387,9 +386,9 @@ export function HomePage() {
       </section>
 
       {/* 7. WORKFLOW SECTION */}
-      <section className="bg-white py-24 sm:py-28 dark:bg-[#071521]">
+      <section className="bg-white py-14 sm:py-20 lg:py-28 dark:bg-[#071521]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
-          <ScrollReveal className="max-w-2xl mb-16">
+          <ScrollReveal className="max-w-2xl mb-9 sm:mb-16">
             <p className="font-mono text-xs font-medium tracking-[0.15em] uppercase text-[#008F83] dark:text-[#5EEAD4]">
               Alur Kerja
             </p>
@@ -403,7 +402,7 @@ export function HomePage() {
       </section>
 
       {/* 8. FAQ SECTION */}
-      <section className="border-t border-[#E2E8F0] bg-[#F5F9FA] py-24 sm:py-28 dark:border-slate-800 dark:bg-[#091826]">
+      <section className="border-t border-[#E2E8F0] bg-[#F5F9FA] py-14 sm:py-20 lg:py-28 dark:border-slate-800 dark:bg-[#091826]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <ScrollReveal className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">

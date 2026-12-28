@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { z } from 'zod';
 import { Check, Copy, ExternalLink, MessageCircle } from 'lucide-react';
 import { buildWhatsappUrl, companyConfig, hasConfiguredWhatsapp } from '../config/company';
@@ -56,6 +56,7 @@ export function ContactForm({
   const [preparedMessage, setPreparedMessage] = useState<string | null>(null);
   const [whatsappHref, setWhatsappHref] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const draftHeadingRef = useRef<HTMLHeadingElement>(null);
 
   const whatsappConfigured = hasConfiguredWhatsapp();
 
@@ -99,6 +100,7 @@ export function ContactForm({
 
     const parsed = contactSchema.safeParse(values);
     if (!parsed.success) {
+      const form = e.currentTarget;
       const nextErrors: FieldErrors = {};
       for (const issue of parsed.error.issues) {
         const key = issue.path[0] as keyof ContactFormValues;
@@ -109,6 +111,10 @@ export function ContactForm({
       setErrors(nextErrors);
       setPreparedMessage(null);
       setWhatsappHref(null);
+      const firstInvalid = form.elements.namedItem(Object.keys(nextErrors)[0]);
+      if (firstInvalid instanceof HTMLElement) {
+        requestAnimationFrame(() => firstInvalid.focus());
+      }
       return;
     }
 
@@ -118,6 +124,7 @@ export function ContactForm({
 
     const url = buildWhatsappUrl(message);
     setWhatsappHref(url);
+    requestAnimationFrame(() => draftHeadingRef.current?.focus());
 
     // Note: Do not automatically send messages or store personal data in DB/localStorage.
     // Present a clear action link/preview for the user to open WhatsApp or copy the message.
@@ -147,13 +154,17 @@ export function ContactForm({
   };
 
   const inputBase =
-    'w-full rounded-lg border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#0F172A] placeholder:text-[#94A3B8] transition-all duration-150 hover:border-[#94A3B8] focus:border-[#00BFA6] focus:outline-none focus:ring-2 focus:ring-[#00BFA6]/25 dark:border-slate-700 dark:bg-[#071521] dark:text-white dark:placeholder:text-slate-500 dark:hover:border-slate-500';
+    'min-h-12 w-full min-w-0 rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-base text-[#0F172A] placeholder:text-slate-500 transition-colors hover:border-[#94A3B8] focus:border-[#008F83] focus:outline-none focus:ring-2 focus:ring-[#00BFA6]/30 aria-invalid:border-red-600 dark:border-slate-700 dark:bg-[#071521] dark:text-white dark:placeholder:text-slate-400 dark:hover:border-slate-500 dark:aria-invalid:border-red-400';
 
-  const errorTextClass = 'mt-1.5 text-xs font-medium text-red-700 dark:text-red-400';
+  const errorTextClass = 'mt-1.5 text-sm font-medium text-red-700 dark:text-red-400';
 
   return (
-    <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-9 dark:border-slate-800 dark:bg-[#0B192C]">
-      <form onSubmit={handleSubmit} noValidate className="space-y-5">
+    <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-8 dark:border-slate-800 dark:bg-[#0B192C]">
+      <h2 className="font-heading text-xl font-bold text-[#0F172A] sm:text-2xl dark:text-white">Mulai konsultasi</h2>
+      <p className="mt-2 text-base leading-relaxed text-[#475569] dark:text-slate-300">
+        Isi beberapa detail di bawah untuk menyiapkan pesan. Kolom bertanda * wajib diisi.
+      </p>
+      <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-5">
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label
@@ -172,8 +183,10 @@ export function ContactForm({
               placeholder="Contoh: Budi Santoso"
               className={inputBase}
               aria-invalid={Boolean(errors.fullName)}
+              aria-describedby={errors.fullName ? 'fullName-error' : undefined}
+              required
             />
-            {errors.fullName && <p className={errorTextClass}>{errors.fullName}</p>}
+            {errors.fullName && <p id="fullName-error" className={errorTextClass}>{errors.fullName}</p>}
           </div>
 
           <div>
@@ -196,8 +209,9 @@ export function ContactForm({
               placeholder="Nama organisasi atau usaha"
               className={inputBase}
               aria-invalid={Boolean(errors.company)}
+              aria-describedby={errors.company ? 'company-error' : undefined}
             />
-            {errors.company && <p className={errorTextClass}>{errors.company}</p>}
+            {errors.company && <p id="company-error" className={errorTextClass}>{errors.company}</p>}
           </div>
         </div>
 
@@ -222,8 +236,9 @@ export function ContactForm({
               placeholder="08xx-xxxx-xxxx"
               className={inputBase}
               aria-invalid={Boolean(errors.whatsapp)}
+              aria-describedby={errors.whatsapp ? 'whatsapp-error' : undefined}
             />
-            {errors.whatsapp && <p className={errorTextClass}>{errors.whatsapp}</p>}
+            {errors.whatsapp && <p id="whatsapp-error" className={errorTextClass}>{errors.whatsapp}</p>}
           </div>
 
           <div>
@@ -240,6 +255,8 @@ export function ContactForm({
               onChange={handleChange}
               className={inputBase}
               aria-invalid={Boolean(errors.service)}
+              aria-describedby={errors.service ? 'service-error' : undefined}
+              required
             >
               <option value="">Pilih kategori layanan</option>
               {servicesData.map((srv) => (
@@ -249,7 +266,7 @@ export function ContactForm({
               ))}
               <option value="Konsultasi Umum / Lainnya">Konsultasi Umum / Lainnya</option>
             </select>
-            {errors.service && <p className={errorTextClass}>{errors.service}</p>}
+            {errors.service && <p id="service-error" className={errorTextClass}>{errors.service}</p>}
           </div>
         </div>
 
@@ -269,8 +286,10 @@ export function ContactForm({
             placeholder="Kota atau wilayah lokasi pekerjaan"
             className={inputBase}
             aria-invalid={Boolean(errors.location)}
+            aria-describedby={errors.location ? 'location-error' : undefined}
+            required
           />
-          {errors.location && <p className={errorTextClass}>{errors.location}</p>}
+          {errors.location && <p id="location-error" className={errorTextClass}>{errors.location}</p>}
         </div>
 
         <div>
@@ -289,19 +308,21 @@ export function ContactForm({
             placeholder="Ceritakan secara singkat kendala teknis, perangkat yang digunakan, atau solusi yang ingin Anda diskusikan."
             className={inputBase}
             aria-invalid={Boolean(errors.description)}
+            aria-describedby={errors.description ? 'description-error' : undefined}
+            required
           />
-          {errors.description && <p className={errorTextClass}>{errors.description}</p>}
+          {errors.description && <p id="description-error" className={errorTextClass}>{errors.description}</p>}
         </div>
 
-        <div className="pt-1 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col items-stretch gap-3 pt-1 sm:items-start">
           <button
             type="submit"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#00BFA6] px-7 text-sm font-semibold text-[#071521] whitespace-nowrap transition-colors duration-150 hover:bg-[#5EEAD4]"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#00BFA6] px-4 text-base font-bold text-[#071521] transition-colors hover:bg-[#5EEAD4]"
           >
             <MessageCircle className="h-4 w-4" strokeWidth={2} />
-            <span>Konsultasi via WhatsApp</span>
+            <span>Siapkan pesan konsultasi</span>
           </button>
-          <p className="text-xs text-[#64748B] dark:text-slate-400">
+          <p className="text-sm text-[#64748B] dark:text-slate-400">
             Data formulir tidak disimpan di browser maupun server.
           </p>
         </div>
@@ -310,30 +331,28 @@ export function ContactForm({
       {/* Prepared Message Output */}
       {preparedMessage && (
         <div
-          role="status"
-          aria-live="polite"
-          className="mt-6 rounded-lg border border-[#00BFA6]/45 bg-[#F5F9FA] p-5 dark:border-[#00BFA6]/40 dark:bg-[#071521]"
+          className="mt-6 rounded-xl border border-[#00BFA6]/45 bg-[#F5F9FA] p-4 dark:border-[#00BFA6]/40 dark:bg-[#071521]"
         >
-          <p className="font-heading text-sm font-bold text-[#0F172A] dark:text-white">
-            Draf Pesan Konsultasi Siap Digunakan
-          </p>
-          <p className="mt-1 text-xs text-[#475569] dark:text-slate-400">
+          <h3 ref={draftHeadingRef} tabIndex={-1} className="font-heading text-base font-bold text-[#0F172A] dark:text-white">
+            Draf pesan Anda sudah siap
+          </h3>
+          <p className="mt-1 text-sm leading-relaxed text-[#475569] dark:text-slate-400">
             {whatsappConfigured
               ? 'Pesan tidak dikirim otomatis. Klik tombol di bawah untuk membuka WhatsApp dan memeriksa kembali sebelum mengirim.'
-              : 'Nomor WhatsApp resmi belum dikonfigurasi pada situs ini. Anda dapat menyalin draf pesan berikut untuk dikirimkan melalui kanal kontak ZDN.'}
+              : 'Anda dapat menyalin draf ini untuk dikirimkan melalui kanal kontak ZDN.'}
           </p>
 
-          <pre className="mt-3 max-h-56 overflow-y-auto whitespace-pre-wrap rounded-md border border-[#E2E8F0] bg-white p-3.5 font-mono text-xs leading-relaxed text-[#334155] dark:border-slate-800 dark:bg-[#0B192C] dark:text-slate-300">
+          <pre className="mt-3 max-h-56 overflow-y-auto whitespace-pre-wrap wrap-anywhere rounded-lg border border-[#E2E8F0] bg-white p-3 font-sans text-sm leading-relaxed text-[#334155] dark:border-slate-800 dark:bg-[#0B192C] dark:text-slate-300">
             {preparedMessage}
           </pre>
 
-          <div className="mt-4 flex flex-wrap items-center gap-3">
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
             {whatsappHref && (
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#00BFA6] px-5 text-sm font-semibold text-[#071521] transition-colors hover:bg-[#5EEAD4]"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#00BFA6] px-5 text-sm font-semibold text-[#071521] transition-colors hover:bg-[#5EEAD4]"
               >
                 <span>Buka WhatsApp</span>
                 <ExternalLink className="h-4 w-4" />
@@ -342,7 +361,7 @@ export function ContactForm({
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-5 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#00BFA6] hover:bg-[#CCFBF1]/30 dark:border-slate-700 dark:bg-[#0B192C] dark:text-white dark:hover:border-[#00BFA6]"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-5 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#00BFA6] hover:bg-[#CCFBF1]/30 dark:border-slate-700 dark:bg-[#0B192C] dark:text-white dark:hover:border-[#00BFA6]"
             >
               {copied ? (
                 <>

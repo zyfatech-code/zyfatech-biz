@@ -21,7 +21,7 @@ export function FaqAccordion() {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="group flex w-full items-center justify-between gap-6 py-5 sm:py-6 text-left transition-colors"
+                className="group flex w-full items-center justify-between gap-3 py-4 sm:gap-6 sm:py-6 text-left transition-colors"
               >
                 <span className="font-heading text-base sm:text-[17px] font-semibold text-[#0F172A] transition-colors group-hover:text-[#006B62] dark:text-white dark:group-hover:text-[#5EEAD4]">
                   {item.question}
@@ -47,7 +47,7 @@ export function FaqAccordion() {
                 id={panelId}
                 role="region"
                 aria-labelledby={buttonId}
-                className="pb-6 pr-12 text-[15px] leading-relaxed text-[#475569] dark:text-slate-300"
+                className="pb-5 text-base leading-relaxed text-[#475569] dark:text-slate-300 sm:pb-6 sm:pr-12"
               >
                 {item.answer}
               </div>

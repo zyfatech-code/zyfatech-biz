@@ -28,11 +28,11 @@ export function AboutPage() {
       />
 
       {/* Profile Narrative */}
-      <section className="bg-white py-24 sm:py-28 dark:bg-[#071521]">
+      <section className="bg-white py-14 sm:py-20 lg:py-28 dark:bg-[#071521]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-6">
-              <div className="h-full min-h-[340px] overflow-hidden rounded-2xl bg-[#0B192C]">
+              <div className="h-full min-h-[240px] sm:min-h-[340px] overflow-hidden rounded-2xl bg-[#0B192C]">
                 <img
                   src="/src/assets/images/about_infrastructure_1798433847835.jpg"
                   alt="Infrastruktur server modern dengan penataan rapi"
@@ -77,7 +77,7 @@ export function AboutPage() {
       </section>
 
       {/* Core Values — Open Architectural Grid */}
-      <section className="border-y border-[#E2E8F0] bg-[#F5F9FA] py-24 sm:py-28 dark:border-slate-800 dark:bg-[#091826]">
+      <section className="border-y border-[#E2E8F0] bg-[#F5F9FA] py-14 sm:py-20 lg:py-28 dark:border-slate-800 dark:bg-[#091826]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-14">
             <p className="font-mono text-xs font-medium tracking-[0.15em] uppercase text-[#008F83] dark:text-[#5EEAD4]">
@@ -112,7 +112,7 @@ export function AboutPage() {
       </section>
 
       {/* Workflow */}
-      <section className="bg-white py-24 sm:py-28 dark:bg-[#071521]">
+      <section className="bg-white py-14 sm:py-20 lg:py-28 dark:bg-[#071521]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-16">
             <p className="font-mono text-xs font-medium tracking-[0.15em] uppercase text-[#008F83] dark:text-[#5EEAD4]">
@@ -127,7 +127,7 @@ export function AboutPage() {
       </section>
 
       {/* Why ZDN Summary — Open Index Rows */}
-      <section className="border-t border-[#E2E8F0] bg-[#F5F9FA] py-24 sm:py-28 dark:border-slate-800 dark:bg-[#091826]">
+      <section className="border-t border-[#E2E8F0] bg-[#F5F9FA] py-14 sm:py-20 lg:py-28 dark:border-slate-800 dark:bg-[#091826]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <h2 className="text-section font-heading font-bold text-[#0F172A] dark:text-white">
