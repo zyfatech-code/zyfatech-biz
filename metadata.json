@@ -1,0 +1,6 @@
+{
+  "name": "Zyfatech Digital Nusantara",
+  "description": "Zyfatech Digital Nusantara (ZDN) — Solusi infrastruktur IT, layanan jaringan, server & cloud, pengembangan aplikasi, dan otomatisasi bisnis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
